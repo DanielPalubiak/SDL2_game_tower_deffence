@@ -1,69 +1,53 @@
-
 #include "menu.h"
+#include "button.h"
+
+#include <stdbool.h>
 
 #define WINDOW_WIDTH 800
 #define WINDOW_HEIGHT 600
 
-typedef enum {
-  STATE_MENU,
-  STATE_GAME,
-  STATE_QUIT
+Button buttons[] = {
+    {{300, 200, 200, 50}, "PLAY", STATE_GAME},
+    {{300, 270, 200, 50}, "QUIT", STATE_QUIT},
+};
+#define BUTTON_COUNT (sizeof buttons / sizeof buttons[0])
 
-} Game_state;
+Game_state menu_handle_event(const SDL_Event *e, Game_state state) {
+  if (e->type == SDL_QUIT)
+    return STATE_QUIT;
 
-bool point_in_rect(int x, int y, SDL_Rect r) {
-  return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+  for (size_t i = 0; i < BUTTON_COUNT; i++) {
+    if (button_clicked(&buttons[i], e))
+      return buttons[i].target;
+  }
+  return state;
 }
 
-void menu() {
+void menu_draw(SDL_Renderer *renderer, TTF_Font *font) {
+  int mx, my;
+  SDL_GetMouseState(&mx, &my);
 
-  SDL_Init(SDL_INIT_VIDEO);
-  SDL_Window *menu =
-      SDL_CreateWindow("Menu", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-                       WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_SHOWN);
+  SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
+  SDL_RenderClear(renderer);
 
-  SDL_Renderer *renderer = SDL_CreateRenderer(
-      menu, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+  for (size_t i = 0; i < BUTTON_COUNT; i++) {
+    bool hovered = button_hovered(&buttons[i], mx, my);
+    button_draw(renderer, font, &buttons[i], hovered);
+  }
+  SDL_RenderPresent(renderer);
+}
 
-  SDL_Rect play_btn = {300, 200, 200, 60};
-  SDL_Rect quit_btn = {300, 300, 200, 60};
+Game_state menu(SDL_Renderer *renderer, TTF_Font *font) {
+
   Game_state state = STATE_MENU;
 
-  while (state != STATE_QUIT) {
+  while (state == STATE_MENU) {
     SDL_Event e;
-
-    while (SDL_PollEvent(&e)) {
-
-      if (e.type == SDL_QUIT) {
-        state = STATE_QUIT;
-      }
-      if (e.type == SDL_MOUSEBUTTONDOWN && e.button.button == SDL_BUTTON_LEFT) {
-        int mx = e.button.x;
-        int my = e.button.y;
-        if (state == STATE_MENU) {
-          if (point_in_rect(mx, my, play_btn)) {
-            state = STATE_GAME;
-          }
-          if (point_in_rect(mx, my, quit_btn)) {
-            state = STATE_QUIT;
-          }
-        }
-      }
+    while (state == STATE_MENU && SDL_PollEvent(&e)) {
+      state = menu_handle_event(&e, state);
     }
-
-    SDL_SetRenderDrawColor(renderer, 30, 30, 30, 255);
-    SDL_RenderClear(renderer);
-
-    SDL_SetRenderDrawColor(renderer, 0, 180, 0, 255);
-    SDL_RenderFillRect(renderer, &play_btn);
-
-    SDL_SetRenderDrawColor(renderer, 180, 0, 0, 255);
-    SDL_RenderFillRect(renderer, &quit_btn);
-
-    SDL_RenderPresent(renderer);
+    menu_draw(renderer, font);
   }
 
-  SDL_DestroyRenderer(renderer);
-  SDL_DestroyWindow(menu);
-  SDL_Quit();
+  return state;
 }

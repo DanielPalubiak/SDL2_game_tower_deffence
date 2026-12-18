@@ -1,2 +1,2 @@
 # SDL2_game_tower_deffence
-tower_deffence
+tower defense in C with SDL2
