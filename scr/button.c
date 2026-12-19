@@ -3,7 +3,7 @@
 #include <SDL_ttf.h>
 #include <stdbool.h>
 
-SDL_Color Color = {255, 255, 255};
+SDL_Color Color = {255, 255, 255, 255};
 
 bool button_clicked(Button *b, const SDL_Event *e) {
   if (e->type != SDL_MOUSEBUTTONDOWN || e->button.button != SDL_BUTTON_LEFT)
