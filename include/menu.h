@@ -5,6 +5,7 @@
 #include <SDL.h>
 #include <SDL_ttf.h>
 
-Game_state menu(SDL_Renderer *renderer, TTF_Font *font, Sprite_sheet *bg);
+void menu_draw(SDL_Renderer *renderer, TTF_Font *font, Sprite_sheet *bg);
+Game_state menu_handle_event(const SDL_Event *e, Game_state state);
 
 #endif

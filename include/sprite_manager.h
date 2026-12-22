@@ -9,7 +9,6 @@
 #include <stdbool.h>
 
 typedef struct {
-
   SDL_Texture *texture;
   int frame_width;
   int frame_height;
@@ -21,6 +20,9 @@ typedef struct {
 bool sprite_sheet_init(Sprite_sheet *s, SDL_Texture *texture, int frame_width,
                        int frame_height);
 
-void sprite_draw(SDL_Renderer *renderer, const Sprite_sheet *s, int frame,
-                 const SDL_Rect *dst);
+void sprite_draw(SDL_Renderer *renderer, Sprite_sheet *s, int frame,
+                 SDL_Rect *dst);
+
+void sprite_draw_rect(SDL_Renderer *renderer, Sprite_sheet *s, SDL_Rect *src,
+                      SDL_Rect *dst);
 #endif

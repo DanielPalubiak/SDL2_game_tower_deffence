@@ -30,8 +30,8 @@ bool sprite_sheet_init(Sprite_sheet *s, SDL_Texture *texture, int frame_width,
   return s->count > 0;
 }
 
-void sprite_draw(SDL_Renderer *renderer, const Sprite_sheet *s, int frame,
-                 const SDL_Rect *dst) {
+void sprite_draw(SDL_Renderer *renderer, Sprite_sheet *s, int frame,
+                 SDL_Rect *dst) {
 
   frame = frame % s->count;
   SDL_Rect src = {(frame % s->cols) * s->frame_width,
@@ -39,4 +39,10 @@ void sprite_draw(SDL_Renderer *renderer, const Sprite_sheet *s, int frame,
                   s->frame_height};
 
   SDL_RenderCopy(renderer, s->texture, &src, dst);
+}
+
+void sprite_draw_rect(SDL_Renderer *renderer, Sprite_sheet *s, SDL_Rect *src,
+                      SDL_Rect *dst) {
+
+  SDL_RenderCopy(renderer, s->texture, src, dst);
 }

@@ -3,12 +3,15 @@
 
 #include <SDL.h>
 #include <SDL_image.h>
+#include <SDL_rect.h>
 #include <SDL_render.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <wchar.h>
+
+#define TILE_SIZE 64
 
 bool map_load(MAP *m, const char *path) {
   m->tiles = NULL;
@@ -46,18 +49,16 @@ bool map_load(MAP *m, const char *path) {
   return true;
 }
 
-void draw_map(MAP *m, SDL_Renderer *renderer) {} /*  {
-    SDL_Texture *map_tex =
-        IMG_LoadTexture(renderer, "assets/textures/TileSet.png");
+void draw_map(MAP *m, SDL_Renderer *renderer, Sprite_sheet *tileset) {
 
-    for (int i = 0; i < m->w * m->h; i++) {
+  for (int i = 0; i < m->w * m->h; i++) {
+    SDL_Rect dst = {(i % m->w) * TILE_SIZE, (i / m->w) * TILE_SIZE, TILE_SIZE,
+                    TILE_SIZE};
 
-      if (m->tiles[i] == 0) {
-        sprite_draw(renderer, &tiles, &tile_id, &dst);
-      }
-    }
+    sprite_draw(renderer, tileset, m->tiles[i], &dst);
   }
-   */
+}
+
 void map_free(MAP *m) {
   free(m->tiles);
   m->tiles = NULL;

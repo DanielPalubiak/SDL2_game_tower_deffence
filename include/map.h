@@ -1,6 +1,7 @@
 #ifndef MAP_H
 #define MAP_H
 
+#include "sprite_manager.h"
 #include <SDL.h>
 #include <stdbool.h>
 
@@ -20,7 +21,7 @@ typedef enum {
 } Title_id;
 
 bool map_load(MAP *m, const char *path);
+void draw_map(MAP *m, SDL_Renderer *renderer, Sprite_sheet *tileset);
 void map_free(MAP *m);
-void draw_map(MAP *m, SDL_Renderer *renderer);
 
 #endif
