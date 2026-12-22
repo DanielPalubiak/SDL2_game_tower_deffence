@@ -11,15 +11,16 @@ typedef struct {
 } MAP;
 
 typedef enum {
-  TITLE_GRASS,
-  TITLE_WATER,
-  TITLE_PATH,
-  TITLE_START,
-  TITLE_END
+  TILE_GRASS,
+  TILE_WATER,
+  TILE_PATH,
+  TILE_START,
+  TILE_END,
+  TILE_TURRET
 } Title_id;
 
 bool map_load(MAP *m, const char *path);
 void map_free(MAP *m);
-// int map_tile_at(MAP *m, int x, int y);
+void draw_map(MAP *m, SDL_Renderer *renderer);
 
 #endif
