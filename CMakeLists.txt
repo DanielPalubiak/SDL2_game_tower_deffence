@@ -18,7 +18,8 @@ add_executable(main scr/main.c scr/menu.c scr/button.c
  scr/map.c
     scr/sprite_manager.c
     scr/game.c
-    scr/enemy.c)
+    scr/enemy.c
+    scr/turret.c)
 target_include_directories(main PRIVATE include)
 
 

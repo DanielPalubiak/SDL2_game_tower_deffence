@@ -34,6 +34,7 @@ int main() {
   Hud_icons icons = {0};
   SDL_Texture *enemy_tex = NULL;
   Sprite_sheet enemy_sheet = {0};
+  SDL_Texture *tower_physical_tex = NULL;
 
   SDL_Init(SDL_INIT_VIDEO);
   SDL_Init(SDL_INIT_AUDIO);
@@ -71,6 +72,9 @@ int main() {
   map_load(&game.map, LEVEL1_PATH);
 
   path_build(&game.path);
+
+  tower_physical_tex =
+      IMG_LoadTexture(renderer, "assets/textures/tower_physical.png");
 
   enemy_tex = IMG_LoadTexture(renderer, "assets/textures/Bat-Run.png");
   sprite_sheet_init(&enemy_sheet, enemy_tex, FRAME_WIDTH, FRAME_HEIGHT);
@@ -121,6 +125,7 @@ int main() {
   SDL_DestroyTexture(icons.coin);
   SDL_DestroyTexture(icons.heart);
   SDL_DestroyTexture(bg_tex);
+  SDL_DestroyTexture(tower_physical_tex);
   SDL_DestroyTexture(tileset_tex);
   SDL_DestroyTexture(enemy_tex);
   Mix_FreeMusic(music);

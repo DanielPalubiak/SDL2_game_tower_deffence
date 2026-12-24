@@ -170,28 +170,27 @@ bool enemy_damage_taken(Enemy *enemy, int damage, int *reward) {
   return false;
 }
 
-void enemy_draw(SDL_Renderer *renderer, const Enemy enemies[],
+void enemy_draw(SDL_Renderer *renderer,  Enemy enemies[],
                 Sprite_sheet *enemy_sheet) {
-
-  int size = TILE_SIZE * 3 / 4;
 
   for (int i = 0; i < MAX_ENEMIES; i++) {
 
-    const Enemy *e = &enemies[i];
+     Enemy *e = &enemies[i];
 
     if (!e->alive)
       continue;
 
-    const Enemy_stats *s = enemy_get_stats(e->type);
+     Enemy_stats *s = enemy_get_stats(e->type);
 
     if (s == NULL || s->max_hp <= 0)
       continue;
 
-    SDL_Rect dst = {(int)(e->x - size / 2), (int)(e->y - size / 2), size, size};
+    SDL_Rect dst = {(int)(e->x - TILE_SIZE / 2), (int)(e->y - TILE_SIZE / 2),
+                    TILE_SIZE, TILE_SIZE};
 
     sprite_draw(renderer, enemy_sheet, e->anim_frame, &dst);
 
-    SDL_Rect hp_bg = {dst.x, dst.y - 8, size, 5};
+    SDL_Rect hp_bg = {dst.x, dst.y - 8, TILE_SIZE, 5};
 
     SDL_SetRenderDrawColor(renderer, 40, 40, 40, 255);
     SDL_RenderFillRect(renderer, &hp_bg);
@@ -203,7 +202,7 @@ void enemy_draw(SDL_Renderer *renderer, const Enemy enemies[],
     if (ratio < 0.0f)
       ratio = 0.0f;
 
-    SDL_Rect hp_fg = {dst.x, dst.y - 8, (int)(size * ratio), 5};
+    SDL_Rect hp_fg = {dst.x, dst.y - 8, (int)(TILE_SIZE * ratio), 5};
 
     SDL_SetRenderDrawColor(renderer, 70, 220, 90, 255);
 

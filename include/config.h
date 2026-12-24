@@ -27,4 +27,5 @@
 #define ANIM_FRAMES 8
 #define ANIM_FRAME_TIME 0.1f
 
+#define MAX_TURRETS 7
 #endif

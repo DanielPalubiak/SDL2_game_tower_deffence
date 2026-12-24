@@ -5,6 +5,7 @@
 #include "game_state.h"
 #include "map.h"
 #include "sprite_manager.h"
+#include "turret.h"
 #include <SDL.h>
 #include <SDL_ttf.h>
 #include <stdbool.h>
@@ -13,6 +14,7 @@ typedef struct {
   MAP map;
   Path path;
   Enemy enemies[MAX_ENEMIES];
+  Turret turrets[MAX_TURRETS];
   int gold;
   int lives;
   int wave;
