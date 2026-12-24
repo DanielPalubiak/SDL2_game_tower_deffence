@@ -1,6 +1,5 @@
 #include "turret.h"
 #include "config.h"
-#include "game.h"
 #include "map.h"
 #include <math.h>
 
@@ -43,7 +42,7 @@ bool turret_placeable(MAP *m, Turret turrets[], int x, int y,
 
   for (int i = 0; i < turret_slots; i++) {
 
-    if (turrets[i].tile_x && turrets[i].x == x && turrets[i].tile_y == y) {
+    if (turrets[i].placed && turrets[i].x == x && turrets[i].tile_y == y) {
       return false;
     }
   }

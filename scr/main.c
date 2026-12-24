@@ -6,7 +6,6 @@
 #include "menu.h"
 #include "sprite_manager.h"
 #include "turret.h"
-#include "wave.h"
 
 #include <SDL.h>
 #include <SDL_events.h>
@@ -16,7 +15,6 @@
 #include <SDL_render.h>
 #include <SDL_ttf.h>
 #include <stdbool.h>
-#include <stdio.h>
 #include <sys/types.h>
 #include <wchar.h>
 

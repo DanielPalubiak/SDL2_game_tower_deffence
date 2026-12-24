@@ -59,7 +59,7 @@ Game_state game_update(Game *g, float dt) {
   int lost = enemy_update(g->enemies, &g->path, dt);
   g->lives -= lost;
 
-  if (g->lives < 0) {
+  if (g->lives <= 0) {
     return STATE_LOSE;
   }
   turret_update(g->turrets, g->turret_slots, g->enemies, dt, &g->gold);

@@ -45,6 +45,6 @@ bool enemy_spawn(Enemy enemies[], const Path *path, Enemy_type type);
 int enemy_update(Enemy enemies[], const Path *path, float timedelta);
 bool enemy_damage_taken(Enemy *enemy, int damage, int *reward);
 void enemy_draw(SDL_Renderer *renderer, Enemy enemies[],
-                Sprite_sheet *enemy_sheet);
+                Sprite_sheet enemy_sheets[ENEMY_TYPE_COUNT]);
 
 #endif

@@ -207,7 +207,7 @@ bool enemy_damage_taken(Enemy *enemy, int damage, int *reward) {
 }
 
 void enemy_draw(SDL_Renderer *renderer, Enemy enemies[],
-                Sprite_sheet enemy_sheets[]) {
+                Sprite_sheet enemy_sheets[ENEMY_TYPE_COUNT]) {
 
   for (int i = 0; i < MAX_ENEMIES; i++) {
 
