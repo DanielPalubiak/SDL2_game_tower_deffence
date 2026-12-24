@@ -48,6 +48,16 @@ bool map_load(MAP *m, const char *path) {
   return true;
 }
 
+int map_count_turret_slots(MAP *m) {
+  int count = 0;
+  for (int i = 0; i < m->w * m->h; i++) {
+    if (m->tiles[i] == TILE_TURRET) {
+      count++;
+    }
+  }
+  return count;
+}
+
 void draw_map(MAP *m, SDL_Renderer *renderer, Sprite_sheet *tileset) {
 
   for (int i = 0; i < m->w * m->h; i++) {

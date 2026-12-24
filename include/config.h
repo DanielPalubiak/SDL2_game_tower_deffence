@@ -20,12 +20,16 @@
 #define BTN_X ((WINDOW_WIDTH - BTN_W) / 2)
 #define BTN_Y ((WINDOW_HEIGHT - (2 * BTN_H + BTN_GAP)) / 2)
 
-#define HUD_ICON 32
-#define HUD_PAD 40
-#define HUD_MARGIN 40
+#define HUD_ICON 48
+#define HUD_PAD 30
+#define HUD_MARGIN 30
 
 #define ANIM_FRAMES 8
 #define ANIM_FRAME_TIME 0.1f
 
-#define MAX_TURRETS 7
+#define MAX_TURRETS 16
+
+#define BUILD_MENU_PADDING 8
+#define BUILD_MENU_GAP 8
+
 #endif

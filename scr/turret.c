@@ -1,23 +1,27 @@
 #include "turret.h"
 #include "config.h"
+#include "game.h"
 #include "map.h"
 
 #include <stdbool.h>
 
 Tower_stats tower_stats[TOWER_TYPE_COUNT] = {
     [TOWER_PHYSICAL] = {.damage = 10,
+                        .cost = 50,
                         .range = 180.0f,
                         .fire_rate = 1.0f,
                         .rotation_speed = 180.0f,
                         .effect = EFFECT_NONE},
 
-    [TOWER_SLOW] = {.damage = 3,
+    [TOWER_SLOW] = {.damage = 5,
+                    .cost = 75,
                     .range = 150.0f,
                     .fire_rate = 1.5f,
                     .rotation_speed = 120.0f,
                     .effect = EFFECT_SLOW},
 
-    [TOWER_DOT] = {.damage = 2,
+    [TOWER_DOT] = {.damage = 4,
+                   .cost = 90,
                    .range = 200.0f,
                    .fire_rate = 1.2f,
                    .rotation_speed = 160.0f,
@@ -46,9 +50,10 @@ bool turret_placeable(MAP *m, Turret turrets[], int x, int y,
 }
 
 bool turret_spawn(MAP *m, Turret turrets[], int x, int y, int turret_slots,
-                  Tower_type type) {
+                  Tower_type type, int *gold) {
 
-  if (!turret_placeable(m, turrets, x, y, turret_slots)) {
+  if (!turret_placeable(m, turrets, x, y, turret_slots) ||
+      *gold < tower_stats[type].cost) {
     return false;
   }
   for (int i = 0; i < turret_slots; i++) {
@@ -65,19 +70,24 @@ bool turret_spawn(MAP *m, Turret turrets[], int x, int y, int turret_slots,
                             .cooldown = 0.0f,
                             .target_index = -1,
                             .placed = true};
+
+      *gold = *gold - tower_stats[type].cost;
       return true;
     }
   }
   return false;
 }
-void turret_draw(SDL_Renderer *renderer, SDL_Texture *texture, Turret turrets[],
-                 int turret_slots) {
-
+void turret_draw(SDL_Renderer *renderer, SDL_Texture *tower_textures[],
+                 Turret turrets[], int turret_slots) {
   for (int i = 0; i < turret_slots; i++) {
-
     Turret *t = &turrets[i];
 
     if (!t->placed)
+      continue;
+
+    SDL_Texture *texture = tower_textures[t->type];
+
+    if (!texture)
       continue;
 
     SDL_Rect dst = {(int)(t->x - TILE_SIZE / 2), (int)(t->y - TILE_SIZE / 2),

@@ -5,6 +5,7 @@
 #include "map.h"
 #include "menu.h"
 #include "sprite_manager.h"
+#include "turret.h"
 
 #include <SDL.h>
 #include <SDL_events.h>
@@ -34,7 +35,8 @@ int main() {
   Hud_icons icons = {0};
   SDL_Texture *enemy_tex = NULL;
   Sprite_sheet enemy_sheet = {0};
-  SDL_Texture *tower_physical_tex = NULL;
+  SDL_Texture *tower_textures[TOWER_TYPE_COUNT] = {0};
+  SDL_Texture *tower_icons[TOWER_TYPE_COUNT] = {0};
 
   SDL_Init(SDL_INIT_VIDEO);
   SDL_Init(SDL_INIT_AUDIO);
@@ -69,12 +71,27 @@ int main() {
   icons.coin = IMG_LoadTexture(renderer, "assets/textures/coin.png");
   icons.heart = IMG_LoadTexture(renderer, "assets/textures/heart.png");
 
+  tower_textures[TOWER_PHYSICAL] =
+      IMG_LoadTexture(renderer, "assets/turrets/turret_physical.png");
+
+  tower_textures[TOWER_SLOW] =
+      IMG_LoadTexture(renderer, "assets/turrets/turret_slow.png");
+
+  tower_textures[TOWER_DOT] =
+      IMG_LoadTexture(renderer, "assets/turrets/turret_dot.png");
+
+  tower_icons[TOWER_PHYSICAL] =
+      IMG_LoadTexture(renderer, "assets/turrets/turret_physical_icon.png");
+
+  tower_icons[TOWER_SLOW] =
+      IMG_LoadTexture(renderer, "assets/turrets/turret_slow_icon.png");
+
+  tower_icons[TOWER_DOT] =
+      IMG_LoadTexture(renderer, "assets/turrets/turret_dot_icon.png");
+
   map_load(&game.map, LEVEL1_PATH);
-
+  game.turret_slots = map_count_turret_slots(&game.map);
   path_build(&game.path);
-
-  tower_physical_tex =
-      IMG_LoadTexture(renderer, "assets/textures/tower_physical.png");
 
   enemy_tex = IMG_LoadTexture(renderer, "assets/textures/Bat-Run.png");
   sprite_sheet_init(&enemy_sheet, enemy_tex, FRAME_WIDTH, FRAME_HEIGHT);
@@ -102,7 +119,7 @@ int main() {
       }
 
       else if (state == STATE_GAME) {
-        state = game_handle_event(&e, state);
+        state = game_handle_event(&e, state, &game);
       }
     }
     if (state == STATE_GAME) {
@@ -116,16 +133,21 @@ int main() {
 
     } else if (state == STATE_GAME) {
 
-      game_draw(renderer, hud_font, &game, &tileset, &icons, &enemy_sheet);
+    game_draw(renderer, hud_font, &game,
+          &tileset, &icons, &enemy_sheet,
+          tower_textures, tower_icons);
     }
     SDL_RenderPresent(renderer);
   }
 
+  for (int i = 0; i < TOWER_TYPE_COUNT; i++) {
+    SDL_DestroyTexture(tower_textures[i]);
+    SDL_DestroyTexture(tower_icons[i]);
+  }
   map_free(&game.map);
   SDL_DestroyTexture(icons.coin);
   SDL_DestroyTexture(icons.heart);
   SDL_DestroyTexture(bg_tex);
-  SDL_DestroyTexture(tower_physical_tex);
   SDL_DestroyTexture(tileset_tex);
   SDL_DestroyTexture(enemy_tex);
   Mix_FreeMusic(music);

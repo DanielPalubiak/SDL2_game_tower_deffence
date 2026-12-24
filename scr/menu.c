@@ -30,6 +30,7 @@ void menu_draw(SDL_Renderer *renderer, TTF_Font *font, Sprite_sheet *bg) {
 
   float fmx;
   float fmy;
+
   SDL_RenderWindowToLogical(renderer, wx, wy, &fmx, &fmy);
   int mx = (int)fmx;
   int my = (int)fmy;

@@ -20,6 +20,7 @@ typedef enum { EFFECT_NONE, EFFECT_SLOW, EFFECT_DOT } Tower_effect;
 
 typedef struct {
   int damage;
+  int cost;
   float range;
   float fire_rate;
   float rotation_speed;
@@ -39,10 +40,11 @@ typedef struct {
   bool placed;
 } Turret;
 
+int turret_slots_count(MAP *m);
 bool turret_placeable(MAP *m, Turret turrets[], int x, int y, int turret_slots);
 bool turret_spawn(MAP *m, Turret turrets[], int x, int y, int turret_slots,
-                  Tower_type type);
-void turret_draw(SDL_Renderer *renderer, SDL_Texture *texture, Turret turrets[],
-                 int turret_slots);
+                  Tower_type type, int *gold);
+void turret_draw(SDL_Renderer *renderer, SDL_Texture *tower_textures[],
+                 Turret turrets[], int turret_slot);
 
 #endif

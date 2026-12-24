@@ -21,6 +21,7 @@ typedef enum {
 } Title_id;
 
 bool map_load(MAP *m, const char *path);
+int map_count_turret_slots(MAP *m);
 void draw_map(MAP *m, SDL_Renderer *renderer, Sprite_sheet *tileset);
 void map_free(MAP *m);
 
