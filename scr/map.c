@@ -1,4 +1,5 @@
 #include "map.h"
+#include "config.h"
 #include "sprite_manager.h"
 
 #include <SDL.h>
@@ -10,8 +11,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <wchar.h>
-
-#define TILE_SIZE 64
 
 bool map_load(MAP *m, const char *path) {
   m->tiles = NULL;

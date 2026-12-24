@@ -17,7 +17,8 @@ pkg_check_modules(SDL2_MIXER REQUIRED IMPORTED_TARGET SDL2_mixer)
 add_executable(main scr/main.c scr/menu.c scr/button.c
  scr/map.c
     scr/sprite_manager.c
-    scr/game.c)
+    scr/game.c
+    scr/enemy.c)
 target_include_directories(main PRIVATE include)
 
 
@@ -34,4 +35,5 @@ target_link_libraries(main PRIVATE
     PkgConfig::SDL2_IMAGE
     PkgConfig::SDL2_TTF
     PkgConfig::SDL2_MIXER
+    m
 )
