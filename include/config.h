@@ -5,6 +5,7 @@
 #define WINDOW_HEIGHT 768
 #define TILE_SIZE 64
 #define LEVEL1_PATH "assets/maps/lvl1.txt"
+#define M_PI 3.14159265358979323846
 
 #define FRAME_WIDTH 64
 #define FRAME_HEIGHT 64
@@ -24,12 +25,13 @@
 #define HUD_PAD 30
 #define HUD_MARGIN 30
 
-#define ANIM_FRAMES 8
-#define ANIM_FRAME_TIME 0.1f
+#define ANIM_FRAME_TIME 0.12f
 
 #define MAX_TURRETS 16
 
 #define BUILD_MENU_PADDING 8
 #define BUILD_MENU_GAP 8
+
+#define WAVE_COUNT 10
 
 #endif

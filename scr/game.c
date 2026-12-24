@@ -54,10 +54,20 @@ Game_state game_handle_event(const SDL_Event *e, Game_state state, Game *g) {
   return state;
 }
 
-void game_update(Game *g, float dt) {
-  g->lives -= enemy_update(g->enemies, &g->path, dt);
-  if (g->lives < 0)
-    g->lives = 0;
+Game_state game_update(Game *g, float dt) {
+  wave_update(&g->wave, g->enemies, &g->path, dt);
+  int lost = enemy_update(g->enemies, &g->path, dt);
+  g->lives -= lost;
+
+  if (g->lives < 0) {
+    return STATE_LOSE;
+  }
+  turret_update(g->turrets, g->turret_slots, g->enemies, dt, &g->gold);
+
+  if (g->wave.finished) {
+    return STATE_WIN;
+  }
+  return STATE_GAME;
 }
 
 int hud_item(SDL_Renderer *renderer, TTF_Font *font, SDL_Texture *icon, int x,
@@ -116,12 +126,12 @@ void hud_draw(SDL_Renderer *renderer, TTF_Font *font, Hud_icons *icons,
   snprintf(text, sizeof text, "%d", g->lives);
   x += hud_item(renderer, font, icons->heart, x, y, red, text) + HUD_PAD;
 
-  snprintf(text, sizeof text, "WAVE %d/%d", g->wave, g->wave_count);
+  snprintf(text, sizeof text, "WAVE %d/%d", g->wave.number, g->wave.total);
   draw_text(renderer, font, x, y + 4, white, text);
 }
 
 void build_menu_draw(SDL_Renderer *renderer, Game *g,
-                     SDL_Texture *tower_icons[]) {
+                     SDL_Texture *tower_icons[TOWER_TYPE_COUNT]) {
 
   if (!g->build_menu.open)
     return;
@@ -149,10 +159,10 @@ void build_menu_draw(SDL_Renderer *renderer, Game *g,
 
 void game_draw(SDL_Renderer *renderer, TTF_Font *hud_font, Game *g,
                Sprite_sheet *tileset, Hud_icons *icons,
-               Sprite_sheet *enemy_sheet, SDL_Texture *tower_textures[],
-               SDL_Texture *tower_icons[]) {
+               Sprite_sheet enemy_sheets[ENEMY_TYPE_COUNT],
+               SDL_Texture *tower_textures[], SDL_Texture *tower_icons[]) {
   draw_map(&g->map, renderer, tileset);
-  enemy_draw(renderer, g->enemies, enemy_sheet);
+  enemy_draw(renderer, g->enemies, enemy_sheets);
   turret_draw(renderer, tower_textures, g->turrets, g->turret_slots);
   hud_draw(renderer, hud_font, icons, g);
   if (g->build_menu.open) {

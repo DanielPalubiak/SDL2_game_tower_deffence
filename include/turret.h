@@ -29,6 +29,7 @@ typedef struct {
 
 typedef struct {
   Tower_type type;
+  int level;
   float x;
   float y;
   int tile_x;
@@ -38,10 +39,16 @@ typedef struct {
   float cooldown;
   int target_index;
   bool placed;
+  bool laser_active;
+  float laser_timer;
+  float laser_end_x;
+  float laser_end_y;
 } Turret;
 
 int turret_slots_count(MAP *m);
 bool turret_placeable(MAP *m, Turret turrets[], int x, int y, int turret_slots);
+void turret_update(Turret turrets[], int turret_slots, Enemy enemies[],
+                   float dt, int *gold);
 bool turret_spawn(MAP *m, Turret turrets[], int x, int y, int turret_slots,
                   Tower_type type, int *gold);
 void turret_draw(SDL_Renderer *renderer, SDL_Texture *tower_textures[],

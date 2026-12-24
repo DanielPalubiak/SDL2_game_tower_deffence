@@ -6,6 +6,7 @@
 #include "map.h"
 #include "sprite_manager.h"
 #include "turret.h"
+#include "wave.h"
 #include <SDL.h>
 #include <SDL_render.h>
 #include <SDL_ttf.h>
@@ -26,8 +27,7 @@ typedef struct {
   int turret_slots;
   int gold;
   int lives;
-  int wave;
-  int wave_count;
+  Wave wave;
 } Game;
 
 typedef struct {
@@ -40,12 +40,12 @@ void draw_text(SDL_Renderer *renderer, TTF_Font *font, int x, int y,
 Game_state game_handle_event(const SDL_Event *e, Game_state state, Game *g);
 void game_draw(SDL_Renderer *renderer, TTF_Font *hud_font, Game *g,
                Sprite_sheet *tileset, Hud_icons *icons,
-               Sprite_sheet *enemy_sheet, SDL_Texture *tower_textures[],
-               SDL_Texture *tower_icons[]);
+               Sprite_sheet enemy_sheets[ENEMY_TYPE_COUNT],
+               SDL_Texture *tower_textures[], SDL_Texture *tower_icons[]);
 void hud_draw(SDL_Renderer *renderer, TTF_Font *font, Hud_icons *icons,
               Game *g);
 void build_menu_draw(SDL_Renderer *renderer, Game *g,
                      SDL_Texture *tower_icons[TOWER_TYPE_COUNT]);
-void game_update(Game *g, float dt);
+Game_state game_update(Game *g, float dt);
 
 #endif

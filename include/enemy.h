@@ -7,7 +7,13 @@
 #include <SDL.h>
 #include <stdbool.h>
 
-typedef enum { ENEMY_SLIME, ENEMY_BAT, ENEMY_TYPE_COUNT } Enemy_type;
+typedef enum {
+  ENEMY_SLIME,
+  ENEMY_BAT,
+  ENEMY_LICH,
+  ENEMY_NINJA,
+  ENEMY_TYPE_COUNT
+} Enemy_type;
 
 typedef struct {
   int max_hp;

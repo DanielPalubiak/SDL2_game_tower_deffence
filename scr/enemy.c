@@ -8,22 +8,43 @@ const int level1_waypoints[][2] = {
     {0, 2}, {4, 2}, {4, 9}, {9, 9}, {9, 3}, {13, 3}, {13, 9}, {15, 9},
 };
 
-static bool enemy_type_valid(Enemy_type type) {
+bool enemy_type_valid(Enemy_type type) {
   return type >= 0 && type < ENEMY_TYPE_COUNT;
 }
 
-const Enemy_stats stats[ENEMY_TYPE_COUNT] = {
-    [ENEMY_SLIME] = {.max_hp = 10,
-                     .speed = 60.0f,
-                     .end_damage = 1,
-                     .reward = 5,
-                     .color = {90, 200, 90, 255}},
+const Enemy_stats stats[ENEMY_TYPE_COUNT] = {[ENEMY_SLIME] =
+                                                 {
+                                                     .max_hp = 25,
+                                                     .speed = 45.0f,
+                                                     .end_damage = 1,
+                                                     .reward = 5,
+                                                 },
 
-    [ENEMY_BAT] = {.max_hp = 6,
-                   .speed = 110.0f,
-                   .end_damage = 1,
-                   .reward = 12,
-                   .color = {150, 90, 200, 255}}};
+                                             [ENEMY_BAT] =
+                                                 {
+                                                     .max_hp = 16,
+                                                     .speed = 105.0f,
+                                                     .end_damage = 1,
+                                                     .reward = 7,
+                                                 },
+
+                                             [ENEMY_NINJA] =
+                                                 {
+                                                     .max_hp = 32,
+                                                     .speed = 130.0f,
+                                                     .end_damage = 4,
+                                                     .reward = 10,
+                                                 },
+
+                                             [ENEMY_LICH] =
+                                                 {
+                                                     .max_hp = 75,
+                                                     .speed = 110.0f,
+                                                     .end_damage = 5,
+                                                     .reward = 20,
+                                                 }
+
+};
 
 const Enemy_stats *enemy_get_stats(Enemy_type type) { return &stats[type]; }
 
@@ -94,9 +115,24 @@ int enemy_update(Enemy enemies[], const Path *path, float timedelta) {
       continue;
     }
 
-    float remaining = stats[e->type].speed * timedelta;
+    int frame_count;
+
+    if (e->type == ENEMY_NINJA || e->type == ENEMY_SLIME) {
+      frame_count = 6;
+    } else {
+      frame_count = 8;
+    }
+
     e->anim_timer += timedelta;
-    e->anim_frame = (int)(e->anim_timer / ANIM_FRAME_TIME) % ANIM_FRAMES;
+
+    while (e->anim_timer >= ANIM_FRAME_TIME) {
+      e->anim_timer -= ANIM_FRAME_TIME;
+      e->anim_frame++;
+
+      e->anim_frame %= frame_count;
+    }
+
+    float remaining = stats[e->type].speed * timedelta;
 
     while (e->wp_index < path->count && remaining > 0.0f) {
 
@@ -107,7 +143,7 @@ int enemy_update(Enemy enemies[], const Path *path, float timedelta) {
 
       float dist_sq = dx * dx + dy * dy;
 
-      if (dist_sq <= 0.000001f) {
+      if (dist_sq == 0.0f) {
         e->x = target.x;
         e->y = target.y;
         e->wp_index++;
@@ -115,6 +151,7 @@ int enemy_update(Enemy enemies[], const Path *path, float timedelta) {
       }
 
       float dist = sqrtf(dist_sq);
+
       if (dist <= remaining) {
 
         e->x = target.x;
@@ -142,7 +179,6 @@ int enemy_update(Enemy enemies[], const Path *path, float timedelta) {
 
   return lives_lost;
 }
-
 bool enemy_damage_taken(Enemy *enemy, int damage, int *reward) {
 
   if (reward != NULL)
@@ -170,17 +206,19 @@ bool enemy_damage_taken(Enemy *enemy, int damage, int *reward) {
   return false;
 }
 
-void enemy_draw(SDL_Renderer *renderer,  Enemy enemies[],
-                Sprite_sheet *enemy_sheet) {
+void enemy_draw(SDL_Renderer *renderer, Enemy enemies[],
+                Sprite_sheet enemy_sheets[]) {
 
   for (int i = 0; i < MAX_ENEMIES; i++) {
 
-     Enemy *e = &enemies[i];
+    Enemy *e = &enemies[i];
 
     if (!e->alive)
       continue;
 
-     Enemy_stats *s = enemy_get_stats(e->type);
+    Sprite_sheet *sheet = &enemy_sheets[e->type];
+
+    const Enemy_stats *s = enemy_get_stats(e->type);
 
     if (s == NULL || s->max_hp <= 0)
       continue;
@@ -188,7 +226,7 @@ void enemy_draw(SDL_Renderer *renderer,  Enemy enemies[],
     SDL_Rect dst = {(int)(e->x - TILE_SIZE / 2), (int)(e->y - TILE_SIZE / 2),
                     TILE_SIZE, TILE_SIZE};
 
-    sprite_draw(renderer, enemy_sheet, e->anim_frame, &dst);
+    sprite_draw(renderer, sheet, e->anim_frame, &dst);
 
     SDL_Rect hp_bg = {dst.x, dst.y - 8, TILE_SIZE, 5};
 

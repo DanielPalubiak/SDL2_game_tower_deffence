@@ -19,7 +19,8 @@ add_executable(main scr/main.c scr/menu.c scr/button.c
     scr/sprite_manager.c
     scr/game.c
     scr/enemy.c
-    scr/turret.c)
+    scr/turret.c
+    scr/wave.c)
 target_include_directories(main PRIVATE include)
 
 
